@@ -1,3 +1,6 @@
+export const WEATHER_API_URL =
+  process.env.NEXT_PUBLIC_WEATHER_API_URL || "https://api.open-meteo.com/v1/forecast";
+
 export const weatherCodes: Record<number, { label: string; icon: string }> = {
   0: { label: "Ciel dégagé", icon: "☀️" },
   1: { label: "Principalement dégagé", icon: "🌤️" },

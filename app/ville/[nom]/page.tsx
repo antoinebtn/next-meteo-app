@@ -1,5 +1,5 @@
 import { WeatherData } from "@/types/weather";
-import { getWeatherInfo } from "@/lib/weather-utils";
+import { getWeatherInfo, WEATHER_API_URL } from "@/lib/weather-utils";
 import FavoriteButton from "@/components/FavoriteButton";
 import WeatherInsights from "@/components/WeatherInsights";
 import Link from "next/link";
@@ -11,7 +11,7 @@ interface PageProps {
 
 async function getWeatherData(lat: string, lon: string): Promise<WeatherData> {
   const res = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max&timezone=auto`,
+    `${WEATHER_API_URL}?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max&timezone=auto`,
     { next: { revalidate: 3600 } }
   );
   if (!res.ok) throw new Error("Failed to fetch weather data");

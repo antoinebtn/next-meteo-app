@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { FavoriteCity, WeatherData } from "@/types/weather";
+import { WEATHER_API_URL } from "@/lib/weather-utils";
 import FavoriteCard from "./FavoriteCard";
 
 export default function FavoritesList() {
@@ -32,7 +33,7 @@ export default function FavoritesList() {
       await Promise.all(
         cities.map(async (city) => {
           const res = await fetch(
-            `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,weather_code&timezone=auto`
+            `${WEATHER_API_URL}?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,weather_code&timezone=auto`
           );
           if (res.ok) {
             weatherResults[city.id] = await res.json();
